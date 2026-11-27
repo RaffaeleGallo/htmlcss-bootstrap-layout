@@ -12,19 +12,75 @@
 
 <body>
   <!-- Intestazione: la spaziatura verticale è sull'header, lasciando .container intatto -->
-  <header class="py-5 text-center">
-    <div class="container">
-      <h1>Bootstrap 5 Responsive Grid</h1>
-      <p class="lead text-secondary mb-0">Layout a griglia con diversi breakpoint (sm, md, lg).</p>
-    </div>
-  </header>
+    <header class="pt-5 pb-4 text-center">
+      <div class="container">
+        <h1>Bootstrap 5 Responsive Grid</h1>
+        <p class="lead text-secondary mb-0">Layout a griglia con diversi breakpoint (sm, md, lg).</p>
+      </div>
+    </header>
 
-  <!-- Contenuto principale: conterrà le tre righe della griglia responsive -->
-  <main class="pb-5">
-    <div class="container">
-      <!-- Le righe (row) e le colonne (col) verranno inserite nello Step 2 -->
-    </div>
-  </main>
+    <!-- Contenuto principale: approccio mobile-first con gerarchia container > row > col -->
+    <main class="pb-5">
+      <div class="container">
+
+        <!-- Riga 1: wrapper esterno per il margine inferiore, senza toccare .row -->
+        <div class="mb-4">
+          <div class="row">
+            <div class="col-12 p-4 bg-light">
+              <h2>Colonna 1</h2>
+              <p>Larghezza intera su dispositivi piccoli, metà larghezza su dispositivi medi e un terzo su dispositivi
+                grandi.</p>
+            </div>
+            <div class="col-12 p-4 bg-secondary text-white">
+              <h2>Colonna 2</h2>
+              <p>Larghezza intera su dispositivi piccoli, metà larghezza su dispositivi medi e due terzi su dispositivi
+                grandi.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Riga 2: due colonne a metà larghezza (col-6) e la terza a larghezza intera (col-12) su mobile -->
+        <div class="mb-4">
+          <div class="row">
+            <div class="col-6 p-4 bg-primary text-white">
+              <h2>Colonna 1</h2>
+              <p>Metà larghezza su dispositivi piccoli e un terzo su dispositivi medi e più grandi.</p>
+            </div>
+            <div class="col-6 p-4 bg-success text-white">
+              <h2>Colonna 2</h2>
+              <p>Metà larghezza su dispositivi piccoli e un terzo su dispositivi medi e più grandi.</p>
+            </div>
+            <div class="col-12 p-4 bg-danger text-white">
+              <h2>Colonna 3</h2>
+              <p>Larghezza intera su dispositivi piccoli (col-12) e un terzo su dispositivi medi e più grandi.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Riga 3: quattro colonne tutte a metà larghezza (col-6 -> griglia 2x2) su mobile -->
+        <div>
+          <div class="row">
+            <div class="col-6 p-4 bg-info text-white">
+              <h2>Colonna 1</h2>
+              <p>Metà larghezza su dispositivi piccoli e un quarto su dispositivi medi e più grandi.</p>
+            </div>
+            <div class="col-6 p-4 bg-warning text-white">
+              <h2>Colonna 2</h2>
+              <p>Metà larghezza su dispositivi piccoli e un quarto su dispositivi medi e più grandi.</p>
+            </div>
+            <div class="col-6 p-4 bg-dark text-white">
+              <h2>Colonna 3</h2>
+              <p>Metà larghezza su dispositivi piccoli e un quarto su dispositivi medi e più grandi.</p>
+            </div>
+            <div class="col-6 p-4 bg-light">
+              <h2>Colonna 4</h2>
+              <p>Metà larghezza su dispositivi piccoli e un quarto su dispositivi medi e più grandi.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
 </body>
 
 </html>
