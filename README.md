@@ -19,5 +19,5 @@ Riproduzione di un layout responsive a griglia con **Bootstrap 5** seguendo l'ap
   - **Riga 2**: 2 blocchi affiancati a metà larghezza (`col-6`, `bg-primary` e `bg-success`) e il terzo sotto a larghezza intera (`col-12`, `bg-danger`).
   - **Riga 3**: 4 blocchi a metà larghezza (`col-6` → griglia 2×2), con sfondi `bg-info`, `bg-warning`, `bg-dark` e `bg-light`.
 
-**Controllo nel browser**: ridimensionando la finestra sotto `768px` (es. `500px`–`600px` negli strumenti sviluppatore), la pagina deve coincidere con `mobile.png`.
+**Controllo nel browser**: lo screenshot di riferimento `mobile.png` del docente è stato catturato a `627px` di larghezza (fascia `sm ≥ 576px`, dove `.container` ha `max-width: 540px`). Sotto `576px` (`xs`), `.container` passa a `width: 100%` e il margine negativo orizzontale di `.row` (`-12px`) annulla il padding di `.container`, portando gli sfondi delle colonne a toccare i bordi della finestra: per mantenere respiro laterale anche sotto `576px` senza alterare `.container`, `.row` o `.col`, è stato applicato `px-3 px-sm-0` su `<main>`.
 
