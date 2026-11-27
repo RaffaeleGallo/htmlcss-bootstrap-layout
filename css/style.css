@@ -1,0 +1,10 @@
+/* Allinea il font tra Windows (Segoe UI) e macOS (Helvetica Neue):
+   su Mac il font di default system-ui (SF Pro) ha cifre proporzionali ("1" più stretto di "2, 3, 4")
+   e minuscole leggermente più larghe (+0.3px su 132px), alterando gli a capo nella fascia tablet. */
+:root {
+  --bs-body-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+h2 {
+  letter-spacing: 0.005em;
+}
