@@ -34,4 +34,15 @@ Riproduzione di un layout responsive a griglia con **Bootstrap 5** seguendo l'ap
 - Tablet (`md`): tra `768px` e `991px` (es. `958px` come `tablet.png`).
 - Desktop (`lg`/`xl`): `≥ 992px` (es. `1336px` come `desktop.png`).
 
+## Passo 4 (Bonus): centralizzazione di `text-white` e uso di `row-cols-*`
+
+1. **Centralizzazione del testo bianco**:
+   - Poiché **7 colonne su 9** hanno testo bianco e l'intestazione `<header>` è esterna a `<main>`, `text-white` è stato definito **una sola volta** su `<main>` (invece di ripeterlo 7 volte).
+   - Soltanto le **2 eccezioni** con sfondo chiaro (`bg-light`, cioè *Riga 1 - Colonna 1* e *Riga 3 - Colonna 4*) sovrascrivono il colore ereditato tramite `text-dark`.
+2. **Semplificazione delle righe con `row-cols-*`**:
+   - **Riga 3**: `<div class="row row-cols-2 row-cols-md-4">` imposta direttamente dalla riga 2 colonne su mobile e 4 da `md` in su; le singole colonne usano semplicemente `col` (eliminando 4 ripetizioni di `col-6 col-md-3`).
+   - **Riga 2**: `<div class="row row-cols-2 row-cols-md-3">` gestisce la divisione a metà su mobile e in terzi da `md` in su; le prime due colonne usano `col`, mentre la terza mantiene solo l'eccezione mobile `col-12` (sovrascritta automaticamente da `row-cols-md-3` da `768px` in poi).
+   - **Riga 1**: `<div class="row row-cols-1 row-cols-md-2">` gestisce mobile (1 colonna) e tablet (2 colonne uguali), lasciando sulle singole colonne soltanto la ripartizione asimmetrica desktop (`col-lg-4` e `col-lg-8`).
+
+
 
