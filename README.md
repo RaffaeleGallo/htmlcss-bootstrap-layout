@@ -27,7 +27,7 @@ Riproduzione di un layout responsive a griglia con **Bootstrap 5** seguendo l'ap
   - **Riga 1**: `col-12 col-md-6 col-lg-4` sulla prima colonna e `col-12 col-md-6 col-lg-8` sulla seconda (`50%/50%` da `768px`, `33%/67%` da `992px`).
   - **Riga 2**: `col-md-4` su tutte e tre le colonne (un terzo ciascuna da `768px` in poi, coprendo sia tablet sia desktop senza ripetere `col-lg-4`).
   - **Riga 3**: `col-md-3` su tutte e quattro le colonne (un quarto ciascuna da `768px` in poi).
-- Aggiunto `css/style.css` con la variabile `:root { --bs-body-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }` per uniformare su macOS i numeri tabulari dei titoli (`Colonna 1–4`) e il numero di righe dei paragrafi rispetto agli screenshot di riferimento generati su Windows.
+- Aggiunto `css/style.css` con la variabile `:root { --bs-body-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }` per personalizzare il font globale. Il browser sceglie il primo font disponibile: questa lista non garantisce la stessa resa o gli stessi a capo su sistemi operativi diversi.
 
 **Controllo nel browser**:
 - Mobile: `< 768px` (es. `627px` come `mobile.png` o `500px`).
@@ -44,5 +44,22 @@ Riproduzione di un layout responsive a griglia con **Bootstrap 5** seguendo l'ap
    - **Riga 2**: `<div class="row row-cols-2 row-cols-md-3">` gestisce la divisione a metà su mobile e in terzi da `md` in su; le prime due colonne usano `col`, mentre la terza mantiene solo l'eccezione mobile `col-12` (sovrascritta automaticamente da `row-cols-md-3` da `768px` in poi).
    - **Riga 1**: `<div class="row row-cols-1 row-cols-md-2">` gestisce mobile (1 colonna) e tablet (2 colonne uguali), lasciando sulle singole colonne soltanto la ripartizione asimmetrica desktop (`col-lg-4` e `col-lg-8`).
 
+## Revisione e verifiche per la consegna
 
+- Rimossa la microregolazione `letter-spacing` degli `h2`: la spaziatura dei caratteri usa il valore normale.
+- Ripristinato il margine inferiore standard del sottotitolo (1rem, normalmente 16px), rimuovendo `mb-0`, per aumentare la distanza tra intestazione e griglia. Il margine riguarda il paragrafo, non container, righe o colonne.
+- Conservati i colori del riferimento, compreso il testo bianco su giallo e azzurro. In un progetto destinato all'uso reale questi abbinamenti richiederebbero una revisione del contrasto.
 
+Gli screenshot forniti prima della revisione mostrano la disposizione prevista a 440px, 1032px e 1440px. Il preset iPad a 1032px attiva già `lg`: il nome del dispositivo non determina il breakpoint.
+
+Dopo le modifiche, ricaricare la pagina e controllare:
+
+| Larghezza viewport | Prima riga | Seconda riga | Terza riga |
+| --- | --- | --- | --- |
+| 440px e 627px | Due blocchi impilati | Due metà e un blocco intero sotto | 2 × 2 |
+| 958px | Due metà | Tre colonne uguali | Quattro colonne uguali |
+| 1336px e 1440px | Un terzo e due terzi | Tre colonne uguali | Quattro colonne uguali |
+
+Per un confronto con gli allegati del docente usare 627px, 958px e 1336px. Controllare anche 767/768px e 991/992px per osservare i cambi di disposizione, e 320px per verificare la leggibilità su schermi stretti. Verificare che non compaia scorrimento orizzontale.
+
+La verifica visiva successiva alla revisione resta da completare nel browser; gli screenshot precedenti non certificano la nuova resa tipografica e la nuova distanza sotto il sottotitolo.
