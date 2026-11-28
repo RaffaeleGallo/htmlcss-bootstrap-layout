@@ -13,8 +13,8 @@ Riproduzione di un layout responsive a griglia con **Bootstrap 5** seguendo l'ap
 ## Passo 2: layout mobile-first delle 3 righe
 
 - Costruite le tre righe rispettando la struttura `container > row > col`.
-- Nessun margine alterato su `.container`, `.row` o `.col-*`: lo spazio verticale tra i blocchi è gestito da un `<div class="mb-4">` esterno a ciascuna `.row`.
-- Disposizione mobile (`< 768px`):
+- Nessun margine alterato su `.container`, `.row` o `.col-*`: lo spazio verticale tra i blocchi è gestito da un `<div class="mb-4">` esterno alle prime due `.row`.
+- Disposizione mobile iniziale (`< 768px`), prima della semplificazione con `row-cols-*` descritta al Passo 4:
   - **Riga 1**: 2 blocchi impilati a larghezza intera (`col-12`), con sfondi `bg-light` e `bg-secondary`.
   - **Riga 2**: 2 blocchi affiancati a metà larghezza (`col-6`, `bg-primary` e `bg-success`) e il terzo sotto a larghezza intera (`col-12`, `bg-danger`).
   - **Riga 3**: 4 blocchi a metà larghezza (`col-6` → griglia 2×2), con sfondi `bg-info`, `bg-warning`, `bg-dark` e `bg-light`.
@@ -23,7 +23,7 @@ Riproduzione di un layout responsive a griglia con **Bootstrap 5** seguendo l'ap
 
 ## Passo 3: breakpoint per tablet (`md`) e desktop (`lg`)
 
-- Aggiunte le classi responsive seguendo il principio mobile-first (ogni breakpoint vale da quella soglia in su finché non viene sovrascritto):
+- Nella versione iniziale, prima del bonus del Passo 4, aggiunte le classi responsive seguendo il principio mobile-first (ogni breakpoint vale da quella soglia in su finché non viene sovrascritto):
   - **Riga 1**: `col-12 col-md-6 col-lg-4` sulla prima colonna e `col-12 col-md-6 col-lg-8` sulla seconda (`50%/50%` da `768px`, `33%/67%` da `992px`).
   - **Riga 2**: `col-md-4` su tutte e tre le colonne (un terzo ciascuna da `768px` in poi, coprendo sia tablet sia desktop senza ripetere `col-lg-4`).
   - **Riga 3**: `col-md-3` su tutte e quattro le colonne (un quarto ciascuna da `768px` in poi).
@@ -32,7 +32,7 @@ Riproduzione di un layout responsive a griglia con **Bootstrap 5** seguendo l'ap
 **Controllo nel browser**:
 - Mobile: `< 768px` (es. `627px` come `mobile.png` o `500px`).
 - Tablet (`md`): tra `768px` e `991px` (es. `958px` come `tablet.png`).
-- Desktop (`lg`/`xl`): `≥ 992px` (es. `1336px` come `desktop.png`).
+- Desktop (`lg` e superiori): `≥ 992px` (es. `1336px` come `desktop.png`).
 
 ## Passo 4 (Bonus): centralizzazione di `text-white` e uso di `row-cols-*`
 
@@ -62,4 +62,4 @@ Dopo le modifiche, ricaricare la pagina e controllare:
 
 Per un confronto con gli allegati del docente usare 627px, 958px e 1336px. Controllare anche 767/768px e 991/992px per osservare i cambi di disposizione, e 320px per verificare la leggibilità su schermi stretti. Verificare che non compaia scorrimento orizzontale.
 
-La verifica visiva successiva alla revisione resta da completare nel browser; gli screenshot precedenti non certificano la nuova resa tipografica e la nuova distanza sotto il sottotitolo.
+Gli screenshot successivi alla prima revisione, a 958px e 1032px, confermano rispettivamente la prima riga a metà/metà e a un terzo/due terzi, la seconda a tre colonne e la terza a quattro. A 958px i numeri dei titoli dell’ultima riga vanno a capo, come nel riferimento del docente. Dopo il ripristino finale di `index.html`, ricaricare la pagina per ricontrollare la spaziatura del sottotitolo. Le altre larghezze elencate rimangono una checklist di controllo, non prove già eseguite sulla revisione finale.
